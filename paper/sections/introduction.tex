@@ -25,7 +25,10 @@ reasons. First, retrieval and generation quality are known to vary across langua
 multilingual systems show preferences for sources in particular languages
 \citep{sharma2024fauxpolyglot,nepotism2025}. Second, the automatic verifiers that the field
 relies on to scale these audits are trained and validated mostly on English
-\citep{tang2024minicheck}.
+\citep{tang2024minicheck}. In \cref{sec:background} we bring this evidence together into
+four mechanisms and derive directional hypotheses from them: we expect citation faithfulness
+to be lower in Spanish and Portuguese than in English, and the gap to narrow for topics that
+belong to the language community of the question.
 
 We ask four research questions:
 \begin{description}
@@ -45,6 +48,8 @@ We ask four research questions:
   \item \textsc{Lastro}, a benchmark of parallel questions in English, Spanish and Portuguese,
         stratified by topic and by locality, designed to be extended to new languages by
         native speakers without code (\cref{sec:benchmark}).
+  \item A pre-data account of why attribution should degrade outside English, organised
+        into four mechanisms with testable predictions (\cref{sec:background}).
   \item A sentence-level annotation protocol for citation support with measured
         inter-annotator agreement (\cref{sec:methodology}).
   \item A pre-registered, cross-lingual audit of commercial and open-source AI search engines
