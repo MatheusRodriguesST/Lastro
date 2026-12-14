@@ -3,34 +3,83 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
+\usepackage[spanish,portuguese,english]{babel}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{tabularx}
 \usepackage{graphicx}
 \usepackage{xcolor}
+\usepackage{enumitem}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 \usepackage{cleveref}
 
+% ---------------------------------------------------------------------------
+% Build switch
+%   \anonymoustrue  for double-blind submission (SEPLN, ACL venues): hides the
+%                   author block, the statements that identify the author and
+%                   the author note.
+% ---------------------------------------------------------------------------
+\newif\ifanonymous
+\anonymousfalse
+
 % Visible marker for content that depends on data not collected yet.
 % Every \pending{} must be gone before any public version of the paper.
 \newcommand{\pending}[1]{\textcolor{red!70!black}{[\textbf{PENDING:} #1]}}
+\newcommand{\lastro}{\textsc{Lastro}}
 
 \title{Lost in Attribution: Citation Faithfulness of AI Search Engines\\
        across English, Spanish and Portuguese}
-\author{Matheus Rodrigues\\
-        Independent Researcher\\
-        \texttt{\pending{contact email}}}
-\date{Working draft, \today}
+\ifanonymous
+  \author{Anonymous submission}
+\else
+  \author{Matheus Santos Rodrigues\\[2pt]
+          \small Independent Researcher, Brazil\\
+          \small ORCID: \pending{0000-0000-0000-0000}\quad
+          \texttt{\pending{contact email}}}
+\fi
+\date{Working draft --- \today}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 \input{sections/abstract}
+
+\medskip
+\noindent\textbf{Keywords:} retrieval-augmented generation, attribution, citation
+faithfulness, generative search, multilingual evaluation, Spanish, Portuguese.
 \end{abstract}
 
+\begin{otherlanguage}{spanish}
+\renewcommand{\abstractname}{Resumen}
+\begin{abstract}
+\input{sections/resumen}
+
+\medskip
+\noindent\textbf{Palabras clave:} generación aumentada por recuperación, atribución,
+fidelidad de las citas, búsqueda generativa, evaluación multilingüe, español, portugués.
+\end{abstract}
+\end{otherlanguage}
+
+\begin{otherlanguage}{portuguese}
+\renewcommand{\abstractname}{Resumo}
+\begin{abstract}
+\input{sections/resumo}
+
+\medskip
+\noindent\textbf{Palavras-chave:} geração aumentada por recuperação, atribuição,
+fidelidade das citações, busca generativa, avaliação multilíngue, espanhol, português.
+\end{abstract}
+\end{otherlanguage}
+
+\newpage
+\tableofcontents
+\newpage
+
 \input{sections/introduction}
+\input{sections/background}
 \input{sections/related-work}
 \input{sections/benchmark}
 \input{sections/methodology}
@@ -38,8 +87,16 @@
 \input{sections/discussion}
 \input{sections/limitations}
 \input{sections/ethics}
+\input{sections/statements}
 
 \bibliographystyle{plainnat}
 \bibliography{references}
+
+\appendix
+\input{sections/appendix-protocol}
+
+\ifanonymous\else
+\input{sections/about-the-author}
+\fi
 
 \end{document}

@@ -1,0 +1,30 @@
+\section{Annotation Protocol (Summary)}
+\label{app:protocol}
+
+The full protocol is versioned in the repository (\texttt{docs/protocol.md}). This appendix
+reproduces the version used for the reported results. \pending{freeze protocol version}
+
+\begin{table}[h]
+  \centering
+  \caption{Support labels for a (sentence, citation) pair.}
+  \label{tab:labels}
+  \begin{tabularx}{\linewidth}{lX}
+    \toprule
+    Label & Definition \\
+    \midrule
+    supported    & Every factual claim in the sentence can be inferred from the source by a
+                   careful reader without outside knowledge. Paraphrase and translation
+                   count as support. \\
+    partial      & At least one claim is supported and at least one is not. \\
+    unsupported  & No claim is supported, or the source contradicts the sentence. \\
+    unverifiable & The source cannot be judged: unreachable, paywalled, not text, or in a
+                   language the annotator does not read. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Decision procedure.}
+(1) Split the sentence into atomic claims. (2) Search the source snapshot for evidence of each
+claim. (3) All claims found: supported; some: partial; none or contradicted: unsupported. (4)
+If the source cannot be read: unverifiable, with the reason. Annotators are blind to the engine,
+judge only languages they read fluently, and judge attribution, not truth.
