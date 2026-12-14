@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Lastro, please cite it as below."
+title: "Lastro: a multilingual benchmark for citation faithfulness in AI search engines"
+type: software
+authors:
+  - family-names: Rodrigues
+    given-names: Matheus
+version: 0.0.1
+date-released: 2026-12-14
+license: MIT
+repository-code: "https://github.com/MatheusRodriguesST/Lastro"
+keywords:
+  - retrieval-augmented generation
+  - attribution
+  - citation faithfulness
+  - multilingual evaluation
+  - Portuguese
+  - Spanish
