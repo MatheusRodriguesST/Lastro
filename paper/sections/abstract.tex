@@ -1,13 +1,16 @@
 AI search engines answer questions in natural language and attach citations to their
 sentences, and readers take those citations as evidence. Whether the cited sources actually
-support the sentences they accompany has been studied almost exclusively in English. We
-introduce \textsc{Lastro}, an open benchmark of parallel questions in English, Spanish and
-Portuguese, split into globally and locally relevant topics, together with a sentence-level
-annotation protocol for citation support. Using a pre-registered analysis plan, we measure
-citation precision for commercial and open-source AI search engines, test whether
-faithfulness drops when the same question is asked outside English, examine whether engines
-answering in Spanish and Portuguese rely on English sources, and evaluate how well small
-automatic verifiers reproduce human judgments in each language.
-\pending{one sentence with the main findings, after the confirmatory analysis}
-The benchmark, annotation protocol, code and raw judgments are released under open licenses,
-and the benchmark accepts new languages through community-contributed packs.
+support the sentences they accompany has been studied almost exclusively in English. Drawing
+on evidence about the language composition of the web, the English dominance of model
+training data, and the difficulty of cross-lingual inference, we hypothesise that citation
+faithfulness is lower in Spanish and Portuguese than in English, and that the gap narrows for
+topics that belong to the language community of the question. To test this, we introduce
+\lastro{}, an open benchmark of parallel questions in English, Spanish and Portuguese, split
+into globally and locally relevant topics, with a sentence-level annotation protocol for
+citation support. Following a pre-registered analysis plan, we measure citation precision for
+commercial and open-source AI search engines, estimate the language gap and its interaction
+with topic locality, quantify how often engines answering in Spanish and Portuguese rely on
+English sources, and evaluate how well small automatic verifiers reproduce human judgments in
+each language. \pending{one sentence with the main findings, after the confirmatory analysis}
+The benchmark, protocol, code and judgments are released under open licenses, and new
+languages can be added through community-contributed language packs.
