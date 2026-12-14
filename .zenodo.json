@@ -1,0 +1,17 @@
+{
+  "title": "Lastro: a multilingual benchmark for citation faithfulness in AI search engines",
+  "upload_type": "software",
+  "description": "Open benchmark, annotation protocol and code to measure whether the sources cited by AI search engines support the sentences they accompany, across English, Spanish and Portuguese.",
+  "creators": [
+    { "name": "Santos Rodrigues, Matheus", "affiliation": "Independent Researcher" }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "retrieval-augmented generation",
+    "attribution",
+    "citation faithfulness",
+    "multilingual evaluation",
+    "Spanish",
+    "Portuguese"
+  ]
+}
