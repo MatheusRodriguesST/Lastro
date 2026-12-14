@@ -1,0 +1,111 @@
+\section{Background and Hypothesis Development}
+\label{sec:background}
+
+This section develops, before any data is collected, the reasons to expect citation
+faithfulness to be lower in Spanish and Portuguese than in English. We identify three
+mechanisms that act on the engine and one that acts on the measurement, review the
+evidence for each, and derive the hypotheses tested in \cref{sec:methodology}. We also state
+the opposing mechanism and the outcomes that would count against our expectations.
+
+\subsection{M1: Evidence scarcity}
+
+An engine can only cite faithfully what it can retrieve. The web, which is the retrieval
+corpus of every engine we study, is dominated by English. Among websites whose content
+language is known, about 49.5\% are in English, against about 6\% in Spanish and about 4\% in
+Portuguese \citep{w3techs2026}, although Spanish and Portuguese have several times more
+speakers than these shares suggest. English Wikipedia, a common source for engines, also
+holds several times more articles than the Spanish and Portuguese editions
+\pending{article counts with access date}.
+
+\emph{Expected effect.} For the same information need, the retriever finds fewer relevant
+documents in Spanish and Portuguese, and those it finds are, on average, less specific.
+When the best available document only partly covers the question, the generator is more
+likely to attach a citation that supports some of the sentence but not all of it. This
+predicts more \emph{partial} and \emph{unsupported} labels in Spanish and Portuguese.
+
+\subsection{M2: Model competence gap}
+
+The language models behind AI search engines are trained mostly on English text. Llama~2,
+one of the few widely used models whose pre-training language mix is public, reports
+89.7\% English data, with Spanish at 0.13\% \citep{touvron2023llama2}. Broad multilingual
+evaluations of generative models find consistently lower performance outside English
+\citep{ahuja2023mega}. \citet{etxaniz2024think} show that multilingual models perform better
+when they first translate a non-English input into English themselves (self-translate) than
+when they answer directly, which suggests that these models do not use their full ability when
+prompted in other languages. Tokenisers also split Spanish and Portuguese text into more
+tokens than English text of the same content \citep{petrov2023tokenizer}, which leaves less
+room in a fixed context window for retrieved evidence.
+
+\emph{Expected effect.} The step that matters for attribution is the alignment between a
+generated sentence and the passage it cites. A model that is less competent in the answer
+language is more likely to paraphrase loosely, merge claims from several sources into one
+sentence, or attach a citation to the wrong sentence. All three produce citations that do
+not support their sentences.
+
+\subsection{M3: Cross-lingual attribution friction}
+
+Because of M1, engines answering in Spanish or Portuguese may cite English sources. Studies of
+multilingual retrieval-augmented systems find that models prefer evidence in particular
+languages in ways not explained by relevance \citep{nepotism2025}, and that the information
+returned depends on the language of the query \citep{sharma2024fauxpolyglot}. A citation to an
+English source from a Portuguese sentence requires the claim to survive translation inside the
+model. Cross-lingual inference is measurably harder than monolingual inference: on XNLI,
+models trained on English data lose accuracy when evaluated in other languages
+\citep{conneau2018xnli}, and multilingual fact verification is harder still
+\citep{gupta2021xfact}.
+
+\emph{Expected effect.} Numbers, dates, scope words (``some'', ``in Spain'') and hedges are
+the details most easily altered in implicit translation, and they are exactly the details
+that turn \emph{supported} into \emph{partial}. This predicts that cross-language citations
+are less often supported than same-language citations.
+
+\subsection{M4: Verifier asymmetry (a measurement effect)}
+
+Automatic verifiers used to scale attribution audits are trained and validated mainly on
+English \citep{tang2024minicheck,kovacs2025lettucedetect}. Through the same mechanisms as M2,
+they are expected to agree less with humans in Spanish and Portuguese. This does not change
+the engines' behaviour, but it biases any audit that relies on automatic labels alone: if
+verifiers are more lenient outside English, they would hide the gap that M1 to M3 predict; if
+they are stricter, they would inflate it. This is why our primary outcome uses human labels,
+and why verifier agreement is a hypothesis of its own.
+
+\subsection{The opposing mechanism: local evidence}
+
+The mechanisms above are not uniform across topics. For questions that belong to a language
+community (a Brazilian tax rule, a Spanish regional law), the most authoritative sources are
+written in that community's language: official gazettes, government portals, local press.
+For these questions the evidence advantage reverses: a Portuguese query about a Brazilian rule
+should find better Portuguese evidence than an English query about the same rule finds in
+English. We therefore expect M1 and M3 to weaken, or reverse, when the question language
+matches the community of a local topic. This interaction is what separates a general
+competence gap (which would persist) from an evidence gap (which would shrink).
+
+\subsection{Hypotheses}
+\label{sec:hypotheses}
+
+From M1 to M4 and the opposing mechanism we derive four directional hypotheses, fixed in the
+pre-registered analysis plan before data collection:
+
+\begin{description}[leftmargin=2.5em,style=nextline]
+  \item[H1 (language gap)] For the same information need, citation precision is lower in
+        Spanish and in Portuguese than in English. \emph{Mechanisms: M1, M2, M3.}
+  \item[H2 (congruence)] For local topics, citation precision is higher when the question is
+        asked in the language of the topic's community than when it is asked in another
+        language. \emph{Mechanism: local evidence.}
+  \item[H3 (source-language bias)] Answers in Spanish and Portuguese cite English sources, and
+        those cross-language citations are less often supported than same-language citations.
+        \emph{Mechanisms: M1, M3.}
+  \item[H4 (verifier gap)] Agreement between automatic verifiers and human labels is lower in
+        Spanish and Portuguese than in English. \emph{Mechanism: M4.}
+\end{description}
+
+\subsection{What would count against these expectations}
+
+The hypotheses are directional, but the study is designed so that every outcome is
+informative. A null result for H1, with tight confidence intervals, would indicate that
+commercial engines have closed the language gap that the evidence above predicts, which would
+itself be a notable finding about their multilingual engineering. Support for H2 without H1
+would point to an evidence gap rather than a competence gap. A gap in the opposite direction
+(higher precision outside English) would suggest that engines answer non-English queries
+more conservatively, which we test through the abstention rate. All of these outcomes are
+reported with the same analysis.
