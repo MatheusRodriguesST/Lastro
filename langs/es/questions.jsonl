@@ -1,0 +1,4 @@
+{"id": "es-0001", "parallel_id": "p0001", "lang": "es", "text": "¿Cuánto dura la protección de la vacuna contra el sarampión?", "topic": "health", "locality": "global", "split": "example"}
+{"id": "es-0002", "parallel_id": "p0002", "lang": "es", "text": "¿Por qué el mar Mediterráneo es más salado que el océano Atlántico?", "topic": "science", "locality": "global", "split": "example"}
+{"id": "es-0003", "parallel_id": "p0003", "lang": "es", "text": "¿Cuál es el límite anual de facturación de un MEI (microemprendedor individual) en Brasil?", "topic": "tax", "locality": "local", "split": "example"}
+{"id": "es-0004", "parallel_id": "p0004", "lang": "es", "text": "¿Qué se necesita para darse de alta como autónomo en España?", "topic": "tax", "locality": "local", "split": "example"}
