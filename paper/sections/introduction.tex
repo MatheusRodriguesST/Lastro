@@ -1,0 +1,54 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Generative search has changed how people look for information. Instead of a ranked list of
+links, systems such as Perplexity, ChatGPT Search and Google's AI answers return a fluent
+paragraph in which sentences are followed by citations. The citation is a promise: it tells
+the reader that the claim can be checked, and in practice it often replaces the check
+itself. When the cited source does not say what the sentence says, the citation lends false
+authority to an unsupported claim.
+
+There is growing evidence that this promise is frequently broken.
+\citet{liu2023verifiability} audited four generative search engines and found that only about
+half of the generated sentences were fully supported by their citations. A 2025 audit of eight
+AI search tools by the Tow Center for Digital Journalism found that most answers to news
+queries were incorrect and that wrong or fabricated citations were common
+\citep{jazwinska2025tow}. Benchmarks for attributed generation
+\citep{gao2023alce,rashkin2023ais,li2024attributionbench} have made this failure measurable.
+
+Nearly all of this evidence, however, concerns English. Spanish and Portuguese are together
+spoken by more than 800 million people \pending{verify figure and source}, yet we are not
+aware of any audit of commercial AI search engines in Portuguese, and multilingual RAG
+benchmarks that include Spanish evaluate models in controlled pipelines rather than the
+deployed systems people use \citep{thakur2024mirage,memerag2025}. This matters for two
+reasons. First, retrieval and generation quality are known to vary across languages, and
+multilingual systems show preferences for sources in particular languages
+\citep{sharma2024fauxpolyglot,nepotism2025}. Second, the automatic verifiers that the field
+relies on to scale these audits are trained and validated mostly on English
+\citep{tang2024minicheck}.
+
+We ask four research questions:
+\begin{description}
+  \item[RQ1] How often does a cited source support the sentence it is attached to, per engine
+             and per language?
+  \item[RQ2] Is citation faithfulness lower in Spanish and Portuguese than in English for the
+             same information need, and does the answer depend on whether the topic belongs to
+             the language community of the question?
+  \item[RQ3] Do engines answering in Spanish and Portuguese cite English sources, and are such
+             cross-language citations less often supported?
+  \item[RQ4] How well do small automatic verifiers reproduce human support judgments in each
+             language?
+\end{description}
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item \textsc{Lastro}, a benchmark of parallel questions in English, Spanish and Portuguese,
+        stratified by topic and by locality, designed to be extended to new languages by
+        native speakers without code (\cref{sec:benchmark}).
+  \item A sentence-level annotation protocol for citation support with measured
+        inter-annotator agreement (\cref{sec:methodology}).
+  \item A pre-registered, cross-lingual audit of commercial and open-source AI search engines
+        (\cref{sec:results}). \pending{engine list}
+  \item An evaluation of automatic verifiers against human labels per language, quantifying
+        how much of the English evidence transfers to other languages.
+\end{enumerate}

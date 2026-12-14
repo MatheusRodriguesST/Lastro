@@ -1,0 +1,34 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Attribution and verifiability.}
+\citet{rashkin2023ais} formalised \emph{attributable to identified sources} (AIS) as the
+standard for whether generated text is supported by evidence. \citet{gao2023alce} introduced
+ALCE, a benchmark for generating text with citations, with automatic metrics for citation
+precision and recall. \citet{liu2023verifiability} applied human evaluation to deployed
+generative search engines. \citet{li2024attributionbench} showed that automatic attribution
+evaluation remains difficult even for strong models. Related work decomposes long answers
+into atomic facts and verifies each against a knowledge source \citep{min2023factscore}.
+\textsc{Lastro} follows the sentence-and-citation formulation of
+\citet{liu2023verifiability}, extends it across languages, and uses parallel questions to
+isolate the effect of language.
+
+\paragraph{Automatic verifiers.}
+Small models trained to check whether a document supports a claim make large audits
+affordable. MiniCheck \citep{tang2024minicheck} matches much larger models on grounding
+benchmarks, and span-level detectors such as LettuceDetect \citep{kovacs2025lettucedetect}
+target retrieval-augmented generation. These models are trained and evaluated mostly in
+English, which RQ4 addresses directly.
+
+\paragraph{Multilingual RAG evaluation.}
+MIRACL \citep{zhang2023miracl} provides multilingual retrieval data across 18 languages.
+MIRAGE-Bench \citep{thakur2024mirage} and MEMERAG \citep{memerag2025} evaluate the
+faithfulness and relevance of retrieval-augmented answers beyond English, including Spanish.
+Studies of multilingual systems report a preference for sources in particular languages that
+is not explained by relevance alone \citep{sharma2024fauxpolyglot,nepotism2025}. To our
+knowledge, none of these resources audits deployed AI search engines or covers Portuguese.
+
+\paragraph{Scientific question answering with retrieval.}
+Systems such as OpenScholar \citep{asai2024openscholar} retrieve and synthesise scientific
+literature with citations and release models and benchmarks. Our focus is complementary: we
+audit general-purpose engines across languages instead of building a new answering system.

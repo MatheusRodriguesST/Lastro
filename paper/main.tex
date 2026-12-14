@@ -1,0 +1,45 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+
+% Visible marker for content that depends on data not collected yet.
+% Every \pending{} must be gone before any public version of the paper.
+\newcommand{\pending}[1]{\textcolor{red!70!black}{[\textbf{PENDING:} #1]}}
+
+\title{Lost in Attribution: Citation Faithfulness of AI Search Engines\\
+       across English, Spanish and Portuguese}
+\author{Matheus Rodrigues\\
+        Independent Researcher\\
+        \texttt{\pending{contact email}}}
+\date{Working draft, \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/related-work}
+\input{sections/benchmark}
+\input{sections/methodology}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/limitations}
+\input{sections/ethics}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,47 @@
+\section{Methodology}
+\label{sec:methodology}
+
+\paragraph{Engines and collection.}
+Each engine is queried once per question with default settings, in a fresh session, within a
+fixed collection window. We record the engine, the underlying model where it is disclosed,
+the timestamp, the querying locale, the full answer, and the cited URLs. Every cited page is
+fetched and stored as a snapshot at answer time, so that later changes to the page do not
+affect the judgments. \pending{engine list, collection window, locale settings}
+
+\paragraph{Unit of analysis.}
+Answers are segmented into sentences. Each sentence is paired with every citation attached
+to it, giving (sentence, citation) pairs. Sentences without citations are counted for the
+uncited rate but are not judged.
+
+\paragraph{Labels.}
+Each pair receives one of four labels: \emph{supported} (every claim in the sentence can be
+inferred from the source), \emph{partial} (some but not all claims), \emph{unsupported}
+(none, or contradicted), and \emph{unverifiable} (the source cannot be judged). The full
+decision procedure is part of the released protocol. Annotators are blind to the engine and
+judge only languages they read fluently. They judge attribution, not truth: a correct
+sentence that its source does not support is unsupported.
+
+\paragraph{Agreement.}
+At least 15\% of pairs, stratified by language and engine, are labelled by two annotators.
+We report Krippendorff's $\alpha$ \citep{krippendorff2018content} on the four labels and on the
+binary supported/other distinction. \pending{$\alpha$ values; adjudication procedure outcome}
+
+\paragraph{Hypotheses and analysis.}
+All hypotheses, outcomes and tests were fixed in a pre-registered analysis plan before the
+main collection \pending{commit hash and date of the frozen plan}. The primary outcome is
+citation precision, the share of judged pairs labelled supported, with partial support counted
+as not supported and unverifiable pairs excluded. The language gap (H1) and the congruence
+effect (H2) are tested with a mixed-effects logistic regression
+\begin{equation}
+  \operatorname{logit} P(\text{supported}_{ijk}) =
+  \beta_0 + \boldsymbol{\beta}^\top \mathbf{x}_{\text{lang} \times \text{locality}}
+  + \boldsymbol{\gamma}^\top \mathbf{x}_{\text{engine}} + u_{j} + v_{k},
+\end{equation}
+where $i$ indexes pairs, $u_j \sim \mathcal{N}(0, \sigma_u^2)$ is a random intercept for the
+parallel question set and $v_k \sim \mathcal{N}(0, \sigma_v^2)$ one for the answer
+\citep{bates2015lme4}. Source-language bias (H3) is estimated as the share of English
+sources in Spanish and Portuguese answers with bootstrap confidence intervals, and by adding
+a same-language indicator to the model above. Verifier agreement (H4) is measured with
+Cohen's $\kappa$ and macro-F1 against adjudicated human labels per language. We correct for
+multiple comparisons with the Holm procedure \citep{holm1979simple}. Analyses not in the plan
+are reported as exploratory.
