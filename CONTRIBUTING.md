@@ -9,6 +9,13 @@ Thanks for helping. The most useful contributions right now:
    with tests that use recorded responses (no live API calls in tests).
 4. **Protocol feedback.** Edge cases the [protocol](docs/protocol.md) does not cover.
 
+## Reproduce a run
+
+Start with the [offline demo](docs/running.md) and inspect an answer in the dashboard.
+If you report a problem with an API run, include the engine, model, language, question or
+parallel ID, and a minimal example that can be shared. For a translation, describe the
+language or region and flag any terms that need a native speaker's review.
+
 ## Development
 
 ```bash

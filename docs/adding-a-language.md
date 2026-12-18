@@ -15,9 +15,12 @@ langs/<code>/questions.jsonl
 {"id": "ca-0001", "parallel_id": "p0001", "lang": "ca", "text": "Quant de temps dura la protecció de la vacuna del xarampió?", "topic": "health", "locality": "global", "split": "example"}
 ```
 
+To try a single question locally, you can stop here. Pass the directory containing the pack to
+--langs-dir and try the commands in the [run guide](running.md).
+
 ## 2. Translate the existing parallel sets
 
-Translate every question in `langs/en/questions.jsonl`, keeping its `parallel_id`, `topic`
+For an official contribution, translate every question in `langs/en/questions.jsonl`, keeping its `parallel_id`, `topic`
 and `locality`. Translate the meaning, not word by word: the question must read as something a
 native speaker would type.
 

@@ -1,19 +1,20 @@
 # Running Lastro on a small budget
 
-Paid API calls are the main cost of the benchmark. Lastro is built so that a full run stays
-cheap and that nobody pays twice for the same answer.
+Paid API calls are the main cost of the benchmark. Lastro can reuse saved responses to reduce
+collection costs.
 
 ## Rules built into the code
 
-- **Response cache.** Every request is keyed by engine, model, prompt and parameters
-  (`src/lastro/cache.py`). A repeated request is served from disk.
-- **Mock engine.** `--engine mock` exercises the whole pipeline offline, at zero cost.
-- **Cost logging.** Every response records `cost_usd`, and each run reports its total.
+- **Response cache.** Sequential API runs reuse completed responses from disk unless you pass
+  `--refresh`.
+- **Mock engine.** `--engine mock` produces sample responses offline, at zero cost.
+- **Cost logging.** Mock runs record zero cost. API runs retain usage when provided and set
+  `cost_usd` to `null`. Check the provider's dashboard for billing.
 
 ## Practices
 
-1. **Develop locally.** Build and debug with the mock engine and local models (for example
-   through Ollama). Paid engines are used only for frozen, final runs.
+1. **Develop locally.** Build and debug with the mock engine or a compatible local Responses API
+   endpoint. See the [run guide](running.md).
 2. **Pilot first.** Run a handful of questions per language before any full run, and estimate
    the full cost from the pilot.
 3. **Batch APIs.** Several providers price asynchronous batch requests well below interactive
