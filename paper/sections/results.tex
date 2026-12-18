@@ -1,8 +1,57 @@
 \section{Results}
 \label{sec:results}
 
-\pending{This section is written only from the scripts in the repository, after the
-confirmatory analysis. No number appears here before then.}
+\subsection{Exploratory collection pilot}
+\label{sec:pilot}
+
+On 18 December 2026, we submitted four parallel questions in English, Spanish and
+Portuguese to \texttt{gpt-6-luna} through the OpenAI Responses API with web search
+enabled. The 12 answers yielded 29 sentence--citation pairs after heuristic sentence
+segmentation and mapping the provider's citation offsets. These questions and
+responses are excluded from the confirmatory analysis.
+
+A single AI-assisted review assigned a protocol label and recorded evidence for each
+pair. Local copies were captured shortly after collection. Seven pairs instead used a
+later readable web view of the cited document, including an annotated view of the
+same regulation where its default view was unreadable. One cited PDF remained
+unavailable and was labeled \emph{unverifiable}. This collection exercise used a
+single reviewer pass without blinding, independent human annotation or adjudication.
+
+\begin{table}[htbp]
+\centering
+\caption{Exploratory citation precision. The denominator includes supported,
+partial and unsupported pairs. The last column counts the excluded pairs.}
+\label{tab:pilot}
+\begin{tabular}{lrrrrr}
+\toprule
+Language & Supported & Partial & Unsupported & Precision & Unverifiable \\
+\midrule
+English    & 3  & 2 & 3 & 3/8 (37.5\%)   & 0 \\
+Spanish    & 6  & 0 & 2 & 6/8 (75.0\%)   & 1 \\
+Portuguese & 10 & 1 & 1 & 10/12 (83.3\%) & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The review yielded 19 supported pairs out of 28 verifiable pairs (67.9\%).
+Spanish and Portuguese exceeded English by 37.5 and 45.8 percentage points,
+respectively. Counting partial support as supported kept the same ordering.
+The analysis uses the repository's \texttt{lastro.pilot} report with one row per
+sentence--citation pair.
+
+In one parallel set, the English and Spanish answers both stated that the
+Brazilian MEI revenue threshold would rise to R\$110,000 in 2027. The
+\href{https://www.gov.br/pt-br/servicos/optar-pelo-sistema-de-recolhimento-do-mei}
+{page cited by the English answer} described the R\$81,000 threshold and gave no
+2027 figure. The \href{https://www.gov.br/memp/pt-br/assuntos/noticias/meis-e-pequenos-negocios-devem-ficar-atentos-aos-prazos-de-janeiro}
+{page cited by the Spanish answer} explicitly documented the new amount and year.
+The Portuguese answer did not make the 2027 claim.
+
+The descriptive ordering runs opposite to H1 in this pilot. Four question sets,
+one model and a single review pass provide too little evidence to establish a
+general language effect. Several pairs come from the same answer, so the 28
+verifiable pairs do not represent 28 independent comparisons. The pilot contains
+search answers and provides no direct evidence about generated social media posts.
 
 \subsection{Citation precision by engine and language (RQ1)}
 \pending{table and figure}
