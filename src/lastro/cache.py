@@ -1,15 +1,17 @@
 """Content-addressed cache for engine responses.
 
-Paid API calls are the main cost of the benchmark, so every request is keyed by
-everything that determines its output and is never sent twice.
+Reuse completed responses during sequential reruns.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any
+from tempfile import NamedTemporaryFile
+from typing import Any, TextIO
 
 
 def request_key(engine: str, model: str, prompt: str, params: dict[str, Any]) -> str:
@@ -33,13 +35,27 @@ class ResponseCache:
 
     def get(self, key: str) -> dict[str, Any] | None:
         path = self._path(key)
-        if not path.exists():
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except FileNotFoundError:
             return None
-        return json.loads(path.read_text(encoding="utf-8"))
 
     def put(self, key: str, value: dict[str, Any]) -> None:
         path = self._path(key)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
-        tmp.replace(path)  # atomic on POSIX: a crash never leaves a half-written entry
+        with atomic_text(path) as file:
+            json.dump(value, file, ensure_ascii=False, indent=2)
+
+
+@contextmanager
+def atomic_text(path: Path) -> Iterator[TextIO]:
+    """Replace a text file only after the complete new contents have been written."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = None
+    try:
+        with NamedTemporaryFile(dir=path.parent, encoding="utf-8", mode="w", delete=False) as file:
+            tmp_path = Path(file.name)
+            yield file
+        tmp_path.replace(path)
+    finally:
+        if tmp_path is not None:
+            tmp_path.unlink(missing_ok=True)

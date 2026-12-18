@@ -22,6 +22,7 @@ class MockEngine:
         ]
         return EngineResponse(
             question_id=question.id,
+            question=question,
             engine=self.name,
             model=self.model,
             queried_at=datetime.now(UTC),

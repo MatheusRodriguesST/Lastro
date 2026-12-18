@@ -10,7 +10,9 @@ from __future__ import annotations
 from datetime import datetime
 from enum import StrEnum
 
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, Field, JsonValue, field_validator, model_validator
+
+LANGUAGE_CODE_PATTERN = r"^[a-z]{2,3}(-[A-Z]{2})?$"
 
 
 class Locality(StrEnum):
@@ -29,7 +31,7 @@ class Question(BaseModel):
 
     id: str
     parallel_id: str
-    lang: str = Field(pattern=r"^[a-z]{2,3}(-[A-Z]{2})?$")
+    lang: str = Field(pattern=LANGUAGE_CODE_PATTERN)
     text: str = Field(min_length=1)
     topic: str
     locality: Locality
@@ -62,7 +64,12 @@ class EngineResponse(BaseModel):
     answer: str
     sentences: list[Sentence]
     citations: list[Citation]
-    cost_usd: float = Field(default=0.0, ge=0)
+    cost_usd: float | None = Field(default=0.0, ge=0)
+    question: Question | None = None
+    api_base_url: str | None = None
+    requested_model: str | None = None
+    response_id: str | None = None
+    usage: dict[str, JsonValue] | None = None
 
     @field_validator("sentences")
     @classmethod
@@ -73,7 +80,11 @@ class EngineResponse(BaseModel):
 
     @model_validator(mode="after")
     def _citations_exist(self) -> EngineResponse:
+        if self.question is not None and self.question.id != self.question_id:
+            raise ValueError("question metadata does not match question_id")
         known = {c.index for c in self.citations}
+        if len(known) != len(self.citations):
+            raise ValueError("citation indexes must be unique")
         for sentence in self.sentences:
             missing = set(sentence.citation_indexes) - known
             if missing:
